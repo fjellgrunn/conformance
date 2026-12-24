@@ -1,0 +1,21 @@
+{
+  "specification": "77e2f06d044c814f829f86e5dd5b89b0e76cedd9",
+  "schema": "2c44e0416a400afb09816e3c964288b87b565a98",
+  "contracts": "d762c0c1148af00a876f3172e9a208b4573f3b8f",
+  "bridge": "4dad9845ba1ac6cfdcec000a58af754c3855e9c5",
+  "graph-planner": "8b0497f15a39017dc531140a1382a8c65598fc15",
+  "sync": "d0e969fd7398b52eaa4f677026cc30eb687af251",
+  "time": "f4afea04994d7e82175d312f4714afd9e2fc9996",
+  "python-schema": "3af032b96839d52d0dbe310c178dacd2b6f655f7",
+  "python-contracts": "a45c8fbd2b478fef98375ed031d9dfe59b29f007",
+  "python-bridge": "0a4ceb2c87f4ab10d5d574f445f5dc50be84c0c0",
+  "python-graph-planner": "1ba68b0a38fb908c9db786f80a87b8be55e8fcac",
+  "python-sync": "7c8b3643c8f3c1c5faebe1bd0337c75835e1ebbd",
+  "python-time": "306a24dc29d6d5c49a176f4ba092adf911beb7f6",
+  "rust-schema": "81ac9197821aa30994a626ec2127b0321f902cb7",
+  "rust-contracts": "f8b4e122fec4899097248659c3593e1da7fc124b",
+  "rust-bridge": "2579c6b4bc205a9b9aea9a29ccfc0feb2de913dd",
+  "rust-graph-planner": "f37ca0be547ea19edc5a9349b377274f811b78dc",
+  "rust-sync": "5a07229cfc24171bff2659de64908dbb684be4d6",
+  "rust-time": "bdf9d5b4c3b43d10d91e9f92d5ac893a2d2cd4c3"
+}

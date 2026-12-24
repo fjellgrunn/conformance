@@ -1,0 +1,23 @@
+{
+  "name": "fjell-conformance",
+  "private": true,
+  "version": "0.1.0-alpha.1",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "test": "python3 check.py"
+  },
+  "dependencies": {
+    "@fjell/schema": "https://codeload.github.com/fjellgrunn/schema/tar.gz/2c44e0416a400afb09816e3c964288b87b565a98",
+    "@fjell/contracts": "https://codeload.github.com/fjellgrunn/contracts/tar.gz/d762c0c1148af00a876f3172e9a208b4573f3b8f",
+    "@fjell/bridge": "https://codeload.github.com/fjellgrunn/bridge/tar.gz/4dad9845ba1ac6cfdcec000a58af754c3855e9c5",
+    "@fjell/graph-planner": "https://codeload.github.com/fjellgrunn/graph-planner/tar.gz/8b0497f15a39017dc531140a1382a8c65598fc15",
+    "@fjell/sync": "https://codeload.github.com/fjellgrunn/sync/tar.gz/d0e969fd7398b52eaa4f677026cc30eb687af251",
+    "@fjell/time": "https://codeload.github.com/fjellgrunn/time/tar.gz/f4afea04994d7e82175d312f4714afd9e2fc9996",
+    "@fjell/cache": "5.1.0",
+    "@fjell/core": "5.0.1"
+  }
+}
