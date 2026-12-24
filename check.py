@@ -48,12 +48,21 @@ def provenance():
         assert [p.get("source") for p in rust if p["name"] == package] == [
             f"git+https://github.com/fjellgrunn/rust-{name}?rev={rust_pin}#{rust_pin}"
         ]
-    print("One pinned consumer version of each of the 18 preview libraries")
+    print("One pinned consumer version of each of the 18 source libraries")
 
 
 def oracle(data):
     assert data["accepted"] == [v["valid"] for v in fixture("cases")]
     assert data["endOfDay"] is False
+    replay = data["replay"]
+    assert canonical(replay["normalized"]) == canonical(fixture("ledger-items")[2])
+    assert replay["corrupt"] == "STATE"
+    assert replay["returnPath"]["stats"] == {"calls": 3, "rows": 4, "reused": 2}
+    parent = replay["returnPath"]["data"]["edges"]["statements"]["nodes"][0]
+    assert len(parent["edges"]["entries"]["nodes"]) == 2
+    for entry in parent["edges"]["entries"]["nodes"]:
+        again = entry["edges"]["statement"]["nodes"][0]
+        assert again["key"] == parent["key"] and again["fields"] == {"status": "open"}
     assert (
         data["tokens"][2] == '["entry",0,["statement","2026-11"],["account","acct-7"]]'
     )
@@ -128,7 +137,9 @@ def main():
                 if canonical(base.get(k)) != canonical(data.get(k))
             ]
             raise AssertionError(f"{lang} drift in {keys}")
-    print("Complete canonical results matched, including all 52 corpus verdicts.")
+    print(
+        f"Complete canonical results matched, including all {len(data['accepted'])} corpus verdicts."
+    )
     relay(ROOT)
     subprocess.run(["node", "probes/cache.mjs"], check=True)
     print("All checks passed.")

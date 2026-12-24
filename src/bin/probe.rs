@@ -108,6 +108,25 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         server = result.as_object_mut().unwrap().remove("next").unwrap();
         receipts.push(result);
     }
+    let probe = read("replay");
+    let mut decimal = rows[2].clone();
+    decimal["amountMinor"] = probe["amountMinor"].clone();
+    decimal["key"]["pk"] = probe["pk"].clone();
+    let return_path = execute(
+        &ledger,
+        &read("ledger-readers"),
+        &probe["query"],
+        &mut memory(&ledger, &rows, |_| true)?,
+        &json!({}),
+    )?;
+    let mut damaged = server.clone();
+    damaged["receipts"][0]["outcome"]["revision"] = json!(server["revision"].as_u64().unwrap() + 1);
+    let corrupt = match checkout(&cup, &damaged, grant) {
+        Ok(_) => "accepted".to_owned(),
+        Err(e) => e.to_string(),
+    };
+    let replay =
+        json!({"normalized":item(&ledger,&decimal)?,"returnPath":return_path,"corrupt":corrupt});
     let f = read("history");
     let scope = f["scope"].as_str().unwrap();
     let h = history(&ledger, scope, &f["events"])?;
@@ -127,7 +146,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let times = json!({"amounts":amounts,"segments":timeline(&ledger,&h,scope,&f["key"],"2026-11-01T00:00:00.000Z","2026-11-12T00:00:00.000Z",known)?,"rows":snapshot_at(&ledger,&h,scope,"2026-11-10T00:00:00.000Z",known)?});
     println!(
         "{}",
-        json!({"accepted":accepted,"endOfDay":end_of_day,"tokens":tokens,"view":view,"answers":answers,"transfer":transfer,"graphs":graphs,"server":server,"receipts":receipts,"times":times})
+        json!({"accepted":accepted,"replay":replay,"endOfDay":end_of_day,"tokens":tokens,"view":view,"answers":answers,"transfer":transfer,"graphs":graphs,"server":server,"receipts":receipts,"times":times})
     );
     Ok(())
 }

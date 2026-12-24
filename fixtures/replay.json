@@ -1,0 +1,38 @@
+{
+  "amountMinor": -1250.0,
+  "pk": -0.0,
+  "revision": 2.0,
+  "query": {
+    "root": {
+      "kt": "account",
+      "pk": "acct-7"
+    },
+    "select": [
+      "label"
+    ],
+    "expand": {
+      "statements": {
+        "select": [
+          "status"
+        ],
+        "limit": 2,
+        "expand": {
+          "entries": {
+            "select": [
+              "amountMinor",
+              "currency"
+            ],
+            "limit": 5,
+            "expand": {
+              "statement": {
+                "select": [
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

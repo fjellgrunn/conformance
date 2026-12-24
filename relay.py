@@ -49,6 +49,15 @@ def check(root: Path):
                     assert journal["plan"] == new["plan"]
                     assert journal["progress"]["revision"] != progress["revision"]
                 journal = new
+                if step == 1:
+                    # Decimal JSON from a preview client is still an integral checkpoint.
+                    legacy = json.loads((root / "fixtures/replay.json").read_text())
+                    assert legacy["revision"] == progress["count"]
+                    journal["progress"]["count"] = legacy["revision"]
+                    journal["plan"]["atomicFrom"] = float(journal["plan"]["atomicFrom"])
+                    entry = journal["plan"]["source"][2]
+                    entry["key"]["pk"] = legacy["pk"]
+                    entry["amountMinor"] = legacy["amountMinor"]
                 with closing(sqlite3.connect(db)) as conn:
                     values = conn.execute(
                         "SELECT token,body FROM fjell_bridge_row WHERE scope='demo/ledger'"

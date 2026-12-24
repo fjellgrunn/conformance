@@ -44,8 +44,8 @@ checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
 
 [[package]]
 name = "fjell-bridge"
-version = "0.1.0-alpha.1"
-source = "git+https://github.com/fjellgrunn/rust-bridge?rev=2579c6b4bc205a9b9aea9a29ccfc0feb2de913dd#2579c6b4bc205a9b9aea9a29ccfc0feb2de913dd"
+version = "0.1.0"
+source = "git+https://github.com/fjellgrunn/rust-bridge?rev=da60bc9d9f63d5e2fbe381dc55b13f2afc9cf461#da60bc9d9f63d5e2fbe381dc55b13f2afc9cf461"
 dependencies = [
  "fjell-schema",
  "rusqlite",
@@ -54,7 +54,7 @@ dependencies = [
 
 [[package]]
 name = "fjell-conformance"
-version = "0.1.0-alpha.1"
+version = "0.1.0"
 dependencies = [
  "fjell-bridge",
  "fjell-contracts",
@@ -67,8 +67,8 @@ dependencies = [
 
 [[package]]
 name = "fjell-contracts"
-version = "0.1.0-alpha.1"
-source = "git+https://github.com/fjellgrunn/rust-contracts?rev=f8b4e122fec4899097248659c3593e1da7fc124b#f8b4e122fec4899097248659c3593e1da7fc124b"
+version = "0.1.0"
+source = "git+https://github.com/fjellgrunn/rust-contracts?rev=29e077dc209815fc82cbfc419e72d031237885a2#29e077dc209815fc82cbfc419e72d031237885a2"
 dependencies = [
  "fjell-schema",
  "serde_json",
@@ -76,8 +76,8 @@ dependencies = [
 
 [[package]]
 name = "fjell-graph-planner"
-version = "0.1.0-alpha.1"
-source = "git+https://github.com/fjellgrunn/rust-graph-planner?rev=f37ca0be547ea19edc5a9349b377274f811b78dc#f37ca0be547ea19edc5a9349b377274f811b78dc"
+version = "0.1.0"
+source = "git+https://github.com/fjellgrunn/rust-graph-planner?rev=dc9826402d19230949b8f58b5127aebbdc637501#dc9826402d19230949b8f58b5127aebbdc637501"
 dependencies = [
  "fjell-schema",
  "serde_json",
@@ -85,16 +85,16 @@ dependencies = [
 
 [[package]]
 name = "fjell-schema"
-version = "0.1.0-alpha.1"
-source = "git+https://github.com/fjellgrunn/rust-schema?rev=81ac9197821aa30994a626ec2127b0321f902cb7#81ac9197821aa30994a626ec2127b0321f902cb7"
+version = "0.1.0"
+source = "git+https://github.com/fjellgrunn/rust-schema?rev=83c2099ba65be7fe972e04da649d022b0119ef9b#83c2099ba65be7fe972e04da649d022b0119ef9b"
 dependencies = [
  "serde_json",
 ]
 
 [[package]]
 name = "fjell-sync"
-version = "0.1.0-alpha.1"
-source = "git+https://github.com/fjellgrunn/rust-sync?rev=5a07229cfc24171bff2659de64908dbb684be4d6#5a07229cfc24171bff2659de64908dbb684be4d6"
+version = "0.1.0"
+source = "git+https://github.com/fjellgrunn/rust-sync?rev=f2b2792c1548837ab48ec5243e14771f301ca9f8#f2b2792c1548837ab48ec5243e14771f301ca9f8"
 dependencies = [
  "fjell-schema",
  "serde_json",
@@ -102,8 +102,8 @@ dependencies = [
 
 [[package]]
 name = "fjell-time"
-version = "0.1.0-alpha.1"
-source = "git+https://github.com/fjellgrunn/rust-time?rev=bdf9d5b4c3b43d10d91e9f92d5ac893a2d2cd4c3#bdf9d5b4c3b43d10d91e9f92d5ac893a2d2cd4c3"
+version = "0.1.0"
+source = "git+https://github.com/fjellgrunn/rust-time?rev=5bf0231c92ef6163289b503f6c0c1421b7f4ccb4#5bf0231c92ef6163289b503f6c0c1421b7f4ccb4"
 dependencies = [
  "fjell-schema",
  "serde_json",

@@ -33,7 +33,7 @@ an unexpected consumer error, a result mismatch or a failed relay.
 
 | Component | Independent checks |
 | --- | --- |
-| Schema | [52 cases](fixtures/cases.json), invalid midnight spelling, ordered identity and view fields |
+| Schema | [58 cases](fixtures/cases.json), invalid midnight spelling, ordered identity and view fields |
 | Contracts | A 2–1 score remains intact through a transfer. Swapping goals preserves the score and fails the scorer assertion. Two ledger entries total −3550 minor units. |
 | Bridge | Nested document, complete plan, three checkpoints, exact typed records and conditional rollback |
 | Graph Planner | Match [Cup](fixtures/cup-expected.json) and [Ledger](fixtures/ledger-expected.json) responses from the established Graph API, plus identical plans and observed reader metrics |
@@ -45,7 +45,10 @@ The [relay](relay.py) writes a shared SQLite catalog in separate processes.
 Python starts with two rows, a second implementation resumes at four and
 the third finishes at five. Read every stored JSON record back independently.
 Another implementation then rolls back using the final receipt. Run both
-Rust and TypeScript as the second writer. Every step requires matching scope,
+Rust and TypeScript as the second writer. The second writer consumes an
+[integral decimal checkpoint](fixtures/replay.json) as a legacy client might
+encode it. The probes also check normalized numeric results, reject a damaged
+receipt and follow a child back to its parent without another reader call. Every step requires matching scope,
 generation, progress and the original plan. No shared database survives.
 
 ## Revisions and limits

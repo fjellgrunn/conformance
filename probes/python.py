@@ -8,7 +8,7 @@ from fjell_bridge import MemoryStore, advance, pack, plan, rollback, unpack, ver
 from fjell_contracts import audit, compare, facts
 from fjell_graph_planner import execute, memory
 from fjell_schema import Invalid, domain, identity, item, project, snapshot
-from fjell_sync import checkout, edit, reconcile, start
+from fjell_sync import SyncError, checkout, edit, reconcile, start
 from fjell_time import as_of, history, snapshot_at, timeline
 
 
@@ -98,6 +98,25 @@ for op in f["steps"]:
     )
     server = result.pop("next")
     receipts.append(result)
+probe = read("replay")
+decimal = deepcopy(rows[2])
+decimal["amountMinor"] = probe["amountMinor"]
+decimal["key"]["pk"] = probe["pk"]
+return_path = execute(
+    ledger, read("ledger-readers"), probe["query"], memory(ledger, rows, lambda _: True)
+)
+damaged = deepcopy(server)
+damaged["receipts"][0]["outcome"]["revision"] = server["revision"] + 1
+corrupt = "accepted"
+try:
+    checkout(cup, damaged, grant)
+except SyncError as e:
+    corrupt = str(e)
+replay = {
+    "normalized": item(ledger, decimal),
+    "returnPath": return_path,
+    "corrupt": corrupt,
+}
 f = read("history")
 scope = f["scope"]
 h = history(ledger, scope, f["events"])
@@ -123,6 +142,7 @@ print(
     json.dumps(
         {
             "accepted": accepted,
+            "replay": replay,
             "endOfDay": end_of_day,
             "tokens": tokens,
             "view": view,

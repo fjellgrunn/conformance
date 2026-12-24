@@ -1,6 +1,6 @@
-fjell-schema @ git+https://github.com/fjellgrunn/python-schema@3af032b96839d52d0dbe310c178dacd2b6f655f7
-fjell-contracts @ git+https://github.com/fjellgrunn/python-contracts@a45c8fbd2b478fef98375ed031d9dfe59b29f007
-fjell-bridge @ git+https://github.com/fjellgrunn/python-bridge@0a4ceb2c87f4ab10d5d574f445f5dc50be84c0c0
-fjell-graph-planner @ git+https://github.com/fjellgrunn/python-graph-planner@1ba68b0a38fb908c9db786f80a87b8be55e8fcac
-fjell-sync @ git+https://github.com/fjellgrunn/python-sync@7c8b3643c8f3c1c5faebe1bd0337c75835e1ebbd
-fjell-time @ git+https://github.com/fjellgrunn/python-time@306a24dc29d6d5c49a176f4ba092adf911beb7f6
+fjell-schema @ git+https://github.com/fjellgrunn/python-schema@753e07854c97d16976d61db24fa3259d154c6f74
+fjell-contracts @ git+https://github.com/fjellgrunn/python-contracts@1318a917e36d4bb5a64c1a18084a320f49326063
+fjell-bridge @ git+https://github.com/fjellgrunn/python-bridge@0b0e79fc2bc63b601f37b83d823db4eeec9e630d
+fjell-graph-planner @ git+https://github.com/fjellgrunn/python-graph-planner@0cf429db782b90098da6253f0b58ca247ef30eb2
+fjell-sync @ git+https://github.com/fjellgrunn/python-sync@a875816180acc2b40795b0e63a1c9c8ff5e8d57b
+fjell-time @ git+https://github.com/fjellgrunn/python-time@483c52fea30b11ca0080333fd0f1841737fb1588

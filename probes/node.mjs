@@ -106,6 +106,25 @@ for (const op of steps) {
   receipts.push({ outcome: result.outcome, replayed: result.replayed });
   server = result.next;
 }
+const probe = read("replay");
+const decimal = structuredClone(rows[2]);
+decimal.amountMinor = probe.amountMinor;
+decimal.key.pk = probe.pk;
+const returnPath = await execute(
+  ledger,
+  read("ledger-readers"),
+  probe.query,
+  memory(ledger, rows, () => true),
+);
+const damaged = structuredClone(server);
+damaged.receipts[0].outcome.revision = server.revision + 1;
+let corrupt = "accepted";
+try {
+  checkout(cup, damaged, grant);
+} catch (e) {
+  corrupt = e.code;
+}
+const replay = { normalized: item(ledger, decimal), returnPath, corrupt };
 const f = read("history"),
   h = history(ledger, f.scope, f.events),
   known = "2026-11-07T00:00:00.000Z";
@@ -129,6 +148,7 @@ const times = {
 console.log(
   JSON.stringify({
     accepted,
+    replay,
     endOfDay,
     tokens,
     view,
