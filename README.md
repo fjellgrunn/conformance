@@ -1,4 +1,10 @@
+[![Fjell Conformance · Test suite. Shared checks for three languages.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/conformance.jpg)](https://getfjell.com/portable.html#tools)
+
+[Field guide](https://getfjell.com/portable.html#tools) · [Library map](https://getfjell.com/architecture.html) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell Conformance
+
+> Compare implementations using the same fixtures. Record the smallest disagreement in a test before changing the contract.
 
 Run the same data journey in TypeScript, Python and Rust. Each program uses
 independently installed public source revisions. A Python harness compares
