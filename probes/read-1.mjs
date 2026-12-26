@@ -13,6 +13,8 @@ for (const optimize of [false, true]) {
     for (const message of send) p.accept(message.shard, [message]);
     const first = p.read(view, scope, required, "ids");
     assert.deepEqual(first.binding, { profile, view, scope, required, detail: "ids" });
+    assert.deepEqual(first.answer.ids, expected.ids.slice(0, 1));
+    assert.equal(Boolean(first.next), expected.ids.length > 1);
     const answer = structuredClone(first.answer);
     let next = first.next;
     while (next) {
@@ -24,7 +26,9 @@ for (const optimize of [false, true]) {
       const page = p.read(view, scope, required, "ids", next);
       assert.deepEqual(page.binding, first.binding);
       assert.deepEqual({ ...page.answer, ids: [] }, { ...first.answer, ids: [] });
+      assert.equal(page.answer.ids.length, 1);
       answer.ids.push(...page.answer.ids);
+      assert.equal(Boolean(page.next), answer.ids.length < expected.ids.length);
       next = page.next;
     }
     assert.deepEqual(answer, expected, name);
