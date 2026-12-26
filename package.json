@@ -16,7 +16,7 @@
     "@fjell/contracts": "https://codeload.github.com/fjellgrunn/contracts/tar.gz/d64bb757c7edc165b1723b173d36f56ebae78b88",
     "@fjell/core": "5.0.1",
     "@fjell/graph-planner": "https://codeload.github.com/fjellgrunn/graph-planner/tar.gz/508a9c2c0c6482b8ac7076a80fea5c33a18fe268",
-    "@fjell/read-provider": "https://codeload.github.com/fjellgrunn/read-provider/tar.gz/fb765df385475cb28e3d3dac1bf936539ea9172a",
+    "@fjell/read-provider": "https://codeload.github.com/fjellgrunn/read-provider/tar.gz/5ac709e6b3efd377117cd3ffb71e2b2e912decdc",
     "@fjell/schema": "https://codeload.github.com/fjellgrunn/schema/tar.gz/b73c7a57dffb9bb2b226257810a33ebb00d64fea",
     "@fjell/sync": "https://codeload.github.com/fjellgrunn/sync/tar.gz/df4181e4dbfc80c2eb192cc0e66774dade368020",
     "@fjell/time": "https://codeload.github.com/fjellgrunn/time/tar.gz/0c09262a75caf0a7ac1010b47530610c4954a40e"
