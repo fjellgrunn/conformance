@@ -33,3 +33,5 @@ Report the runtime versions, source pins and first differing field or an explici
 Record the revision, runtime, command, exit status and skipped services. Separate the observed baseline, the observed application result and what remains unverified. Stop when the version or surface differs from the one reviewed. Request an updated source reference before proceeding.
 
 [Integration](use.md) · [Machine contract](../FJELL_AGENT.json)
+
+For read-1 compare the TypeScript provider with the Python history oracle and Rust replay. Ensure confirmation is null in the first step.
