@@ -33,11 +33,11 @@
   },
   "evidence": {
     "repository": "https://github.com/fjellgrunn/conformance",
-    "revision": "9e24c47ca3addb82b6298b2a47f1940ba3d426b6",
+    "revision": "71956b617bc010a6882b6dd4dcc0e2cfa483a630",
     "referenceVersion": null,
     "path": "check.py",
-    "sha256": "008d0cde2c010568ed88d2776f4e4d68c395a4e254cc6e2de19c0bad61fcbbd5",
-    "url": "https://github.com/fjellgrunn/conformance/blob/9e24c47ca3addb82b6298b2a47f1940ba3d426b6/check.py",
+    "sha256": "8636542b111be0364de9b5ea82e9761efe6c11b7f933607db663f3809edb75fd",
+    "url": "https://github.com/fjellgrunn/conformance/blob/71956b617bc010a6882b6dd4dcc0e2cfa483a630/check.py",
     "requirements": "Use a clean Python environment with Node.js and Cargo. Keep the revisions in revisions.json.",
     "sourceCommands": [
       "python -m pip install -r requirements.txt",
