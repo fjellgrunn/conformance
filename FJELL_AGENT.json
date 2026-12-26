@@ -19,7 +19,8 @@
     "surface": [
       "check.py",
       "relay.py",
-      "revisions.json"
+      "revisions.json",
+      "fixtures/fjell-adaptive-v1/read-1/build-84.json"
     ],
     "approach": "Read the three revision sets and compare the entire harness output across implementations. The relay separately tests reading another implementation's output, which local round trips can miss.",
     "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."
@@ -47,7 +48,8 @@
   },
   "related": [
     "specification",
-    "contracts"
+    "contracts",
+    "read-provider"
   ],
   "reading": {
     "integration": "agent/use.md",

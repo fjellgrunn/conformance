@@ -27,7 +27,16 @@ def provenance():
     npm = json.loads((ROOT / "package-lock.json").read_text())["packages"]
     rust = tomllib.loads((ROOT / "Cargo.lock").read_text())["package"]
     python = (ROOT / "requirements.txt").read_text().splitlines()
-    assert len(pins) == 19
+    assert len(pins) == 20
+    reader = npm["node_modules/@fjell/read-provider"]
+    assert reader["resolved"] == (
+        "https://codeload.github.com/fjellgrunn/read-provider/tar.gz/" + pins["read-provider"]
+    )
+    assert reader["integrity"].startswith("sha512-")
+    path = ROOT / "fixtures/fjell-adaptive-v1/read-1/build-84.json"
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == (
+        "6ae64316dc3d54fa26b5b46a44c1d92e2a6af42ef8bc69631fcb441207f04fb9"
+    )
     for name in ("schema", "bridge", "contracts", "graph-planner", "sync", "time"):
         package = "fjell-" + name
         installed = npm["node_modules/@fjell/" + name]
@@ -48,7 +57,7 @@ def provenance():
         assert [p.get("source") for p in rust if p["name"] == package] == [
             f"git+https://github.com/fjellgrunn/rust-{name}?rev={rust_pin}#{rust_pin}"
         ]
-    print("One pinned consumer version of each of the 18 source libraries")
+    print("One pinned consumer version of each of the 19 source libraries")
 
 
 def oracle(data):
@@ -142,6 +151,9 @@ def main():
     )
     relay(ROOT)
     subprocess.run(["node", "probes/cache.mjs"], check=True)
+    subprocess.run(["node", "probes/read-1.mjs"], check=True)
+    subprocess.run([sys.executable, "probes/read_1.py"], check=True)
+    subprocess.run(["cargo", "run", "--locked", "--quiet", "--bin", "read_1"], check=True)
     print("All checks passed.")
 
 

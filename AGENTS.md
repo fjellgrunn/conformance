@@ -40,3 +40,5 @@ python3 -m venv .venv && . .venv/bin/activate
 python -m pip install -r requirements.txt && python -m pip check
 npm ci --ignore-scripts && python check.py
 ```
+
+Run python check.py for the seven read-1 steps. Report the first mismatching owner and revision.

@@ -74,3 +74,14 @@ The two local relay consumers derive from the
 [Python](https://github.com/fjellgrunn/python-bridge) and
 [Rust](https://github.com/fjellgrunn/rust-bridge) Bridge examples.
 All carry the Apache-2.0 license.
+
+## Owner cuts in 0.2.0
+
+Replay [Build 84](fixtures/fjell-adaptive-v1/read-1/build-84.json) using
+the [exact profile](https://github.com/fjellgrunn/specification/blob/eaea307349c9fc52f56a4ccca7fab1ab10fc7c38/docs/read-1.md).
+The pinned TypeScript provider checks seven answers with memoization off and
+on, including pagination, grant denial and restoration. Python recomputes
+each answer from message history. Rust merges incrementally. The latter two
+are fixture oracles only. This does not certify peer delivery or a global
+snapshot. Run python check.py as above. To roll back, pin the previous suite
+and its original lockfiles together. No database migration is involved.

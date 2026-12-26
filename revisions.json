@@ -1,5 +1,5 @@
 {
-  "specification": "038f23f94e03d7069ab037d0147753ff5e1e8401",
+  "specification": "eaea307349c9fc52f56a4ccca7fab1ab10fc7c38",
   "schema": "b73c7a57dffb9bb2b226257810a33ebb00d64fea",
   "contracts": "d64bb757c7edc165b1723b173d36f56ebae78b88",
   "bridge": "d8b6d8161f5ac32e226963d7f018bf12caddc0c3",
@@ -17,5 +17,6 @@
   "rust-bridge": "da60bc9d9f63d5e2fbe381dc55b13f2afc9cf461",
   "rust-graph-planner": "dc9826402d19230949b8f58b5127aebbdc637501",
   "rust-sync": "f2b2792c1548837ab48ec5243e14771f301ca9f8",
-  "rust-time": "5bf0231c92ef6163289b503f6c0c1421b7f4ccb4"
+  "rust-time": "5bf0231c92ef6163289b503f6c0c1421b7f4ccb4",
+  "read-provider": "fb765df385475cb28e3d3dac1bf936539ea9172a"
 }
