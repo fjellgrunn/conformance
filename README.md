@@ -1,15 +1,10 @@
-[![Fjell Conformance · Test suite. Shared checks for three languages.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/conformance.jpg)](https://getfjell.com/portable.html#tools)
-
-[Field guide](https://getfjell.com/portable.html#tools) · [Library map](https://getfjell.com/architecture.html) · [For agents](https://getfjell.com/agents.html)
-
 # Fjell Conformance
 
-> Compare implementations using the same fixtures. Record the smallest disagreement in a test before changing the contract.
+This test suite compares how TypeScript, Python and Rust validate, store and query the same Items. Each program installs the [pinned revisions](revisions.json) independently. A Python test harness compares the complete results with each other and with expected values.
 
-Run the same data journey in TypeScript, Python and Rust. Each program uses
-independently installed public source revisions. A Python harness compares
-the **complete** results after sorting JSON object members. It also checks
-reviewed answers, so three identical wrong results still fail.
+For example, two account entries can each have numeric ID `0`. A cache must keep both parent paths. A check that compares only row counts would miss a changed parent.
+
+The suite also tests [per-source revision requirements](#owner-cuts-in-020) and a cross-language SQLite transfer. See [what the suite proves](#what-the-suite-proves) for the tested operations.
 
 [Normative profile](https://github.com/fjellgrunn/specification) ·
 [Revision list](revisions.json) · [Playbook](docs/playbooks.md) ·
@@ -40,7 +35,7 @@ an unexpected consumer error, a result mismatch or a failed relay.
 | Component | Independent checks |
 | --- | --- |
 | Schema | [58 cases](fixtures/cases.json), invalid midnight spelling, ordered identity and view fields |
-| Contracts | A 2–1 score remains intact through a transfer. Swapping goals preserves the score and fails the scorer assertion. Two ledger entries total −3550 minor units. |
+| Contracts | Two ledger entries total −3550 minor units. The Cup fixture detects a changed reference even when the aggregate score is unchanged. |
 | Bridge | Nested document, complete plan, three checkpoints, exact typed records and conditional rollback |
 | Graph Planner | Match [Cup](fixtures/cup-expected.json) and [Ledger](fixtures/ledger-expected.json) responses from the established Graph API, plus identical plans and observed reader metrics |
 | Sync | Seven disconnected edits including a replay and conflicts. Compare the final private record, changed-field revisions and receipts |
@@ -75,13 +70,14 @@ The two local relay consumers derive from the
 [Rust](https://github.com/fjellgrunn/rust-bridge) Bridge examples.
 All carry the Apache-2.0 license.
 
-## Owner cuts in 0.2.0
+<a id="owner-cuts-in-020"></a>
+
+## Exact revision checks in 0.2.0
 
 Replay [Build 84](fixtures/fjell-adaptive-v1/read-1/build-84.json) using
 the [exact profile](https://github.com/fjellgrunn/specification/blob/eaea307349c9fc52f56a4ccca7fab1ab10fc7c38/docs/read-1.md).
 The pinned TypeScript provider checks seven answers with memoization off and
 on, including pagination, grant denial and restoration. Python recomputes
-each answer from message history. Rust merges incrementally. The latter two
-are fixture oracles only. This does not certify peer delivery or a global
+each answer from message history. Rust merges incrementally. Python and Rust calculate expected fixture results independently. This does not certify peer delivery or a global
 snapshot. Run python check.py as above. To roll back, pin the previous suite
 and its original lockfiles together. No database migration is involved.
